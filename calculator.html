@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        #main_calculator {
+            width: 100%;
+            max-width: 350px;
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .calculator_title {
+            color: white;
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .input_screen {
+            width: 100%;
+            min-height: 75px;
+            background: #0f172a;
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            padding: 15px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            font-size: 30px;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            height: 55px;
+            border: none;
+            border-radius: 12px;
+            background: #334155;
+            color: white;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #475569;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .operator {
+            background: #f59e0b;
+            color: #111827;
+        }
+
+        .operator:hover {
+            background: #fbbf24;
+        }
+
+        .action {
+            background: #64748b;
+        }
+
+        .clear {
+            background: #ef4444;
+        }
+
+        .clear:hover {
+            background: #dc2626;
+        }
+
+        .equal {
+            background: #10b981;
+            color: #052e16;
+        }
+
+        .equal:hover {
+            background: #34d399;
+        }
+
+        @media (max-width: 360px) {
+            #main_calculator {
+                padding: 15px;
+            }
+
+            .buttons {
+                gap: 7px;
+            }
+
+            button {
+                height: 50px;
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main id="main_calculator">
+        <h2 class="calculator_title">Calculator</h2>
+
+        <div class="input_screen" id="screen">0</div>
+
+        <div class="buttons">
+            <button class="clear" onclick="calculate('C')">C</button>
+            <button class="action" onclick="calculate('remove')">⌫</button>
+            <button class="action" onclick="calculate('%')">%</button>
+            <button class="operator" onclick="calculate('/')">÷</button>
+        </div>
+
+        <div class="buttons">
+            <button onclick="calculate('7')">7</button>
+            <button onclick="calculate('8')">8</button>
+            <button onclick="calculate('9')">9</button>
+            <button class="operator" onclick="calculate('*')">×</button>
+        </div>
+
+        <div class="buttons">
+            <button onclick="calculate('4')">4</button>
+            <button onclick="calculate('5')">5</button>
+            <button onclick="calculate('6')">6</button>
+            <button class="operator" onclick="calculate('-')">−</button>
+        </div>
+
+        <div class="buttons">
+            <button onclick="calculate('1')">1</button>
+            <button onclick="calculate('2')">2</button>
+            <button onclick="calculate('3')">3</button>
+            <button class="operator" onclick="calculate('+')">+</button>
+        </div>
+
+        <div class="buttons">
+            <button onclick="calculate('0')">0</button>
+            <button onclick="calculate('.')">.</button>
+            <button class="equal" onclick="calculate('=')">=</button>
+            <button class="action" onclick="calculate('00')">00</button>
+        </div>
+    </main>
+
+    <script>
+        let screen = document.getElementById("screen");
+        let input = "";
+
+        function calculate(value) {
+            if (value == "C") {
+                input = "";
+            }
+            else if (value == "remove") {
+                input = input.slice(0, -1);
+            }
+            else if (value == "=") {
+                if (input != "") {
+                    try {
+                        input = eval(input).toString();
+                    }
+                    catch {
+                        input = "Error";
+                    }
+                }
+            }
+            else if (value == "%") {
+                if (input != "" && !isNaN(input)) {
+                    input = input / 100;
+                }
+            }
+            else {
+                if (input == "Error") {
+                    input = "";
+                }
+
+                input = input + value;
+            }
+
+            screen.innerText = input || 0;
+        }
+    </script>
+</body>
+</html>
